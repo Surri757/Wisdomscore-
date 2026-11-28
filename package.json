@@ -1,0 +1,46 @@
+{
+  "name": "zhipu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "description": "弦音阁 · 乐器指法与乐谱解析（从 lifekline-main 的 music-hub 模块抽出的独立项目）",
+  "scripts": {
+    "dev": "vite --config vite.config.mjs",
+    "build": "vite build --config vite.config.mjs",
+    "preview": "vite preview --config vite.config.mjs",
+    "serve": "node server/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "music:assets": "node scripts/copy-music-assets.mjs",
+    "omr:check": "node scripts/omr-check.mjs",
+    "omr:accept": "node scripts/omr-accept.mjs"
+  },
+  "dependencies": {
+    "@coderline/alphatab": "^1.8.4",
+    "@spotify/basic-pitch": "^1.0.1",
+    "@tombatossals/chords-db": "^0.5.1",
+    "jianpurender": "^1.2.0",
+    "lucide-react": "^0.561.0",
+    "pitchy": "^4.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "svguitar": "^2.5.5",
+    "tonal": "^6.4.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.2.2",
+    "vite": "^5.2.0",
+    "vitest": "^4.1.5"
+  }
+}

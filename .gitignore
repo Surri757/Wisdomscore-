@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 第三方大资产（由 npm run music:assets 生成，不进仓库）
+public/alphatab/
+public/basic-pitch/
+
+# 本地配置（含 AI 端点/密钥，切勿提交）
+.env
+.env.local
+.env.*.local
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+
+# 本地验收留档（截图等，非项目代码）
+.probe-tmp/
+
+# 本地外部工具（dolce CLI 等）：二进制不入库，README「图片转谱」有获取与放置说明
+tools/
