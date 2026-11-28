@@ -1,0 +1,312 @@
+/*
+ * 弦音阁 · 全局样式
+ *
+ * 设计 token 与主站（lifekline-main）设计系统 v3 保持一致：宣纸 / 水墨 / 朱砂 / 檀木
+ * 四色系 + 三级动效 token（语义 → 时长 → 缓动）。core/ui/* 与 music-hub/* 引用的
+ * 就是这套变量，改值即改全局。
+ *
+ * 字体走本地衬线栈（Noto Serif SC → Songti SC → SimSun → Georgia），不引远端
+ * webfont：国内直连 Google Fonts 会拖慢首屏，而断网时本来就会落到同一套本地栈。
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 字体栈（全局）。衬线优先：站点基调是「纸墨印泥」，正文用衬线更接近书页；
+     * 无衬线只留给等宽代码（font-mono）。 */
+    --serif: 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', SimSun, Georgia, serif;
+    --sans: 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', SimSun, Georgia, serif;
+
+    /* Paper 色系 (RGB 三通道, 无逗号, 适配 <alpha-value>) */
+    --color-paper-50: 253 252 250;
+    --color-paper-100: 247 245 239;
+    --color-paper-200: 238 235 227;
+    --color-paper-300: 227 222 211;
+    --color-paper-400: 210 203 185;
+    --color-paper-500: 191 181 156;
+    --color-paper-600: 164 152 122;
+    --color-paper-700: 133 123 98;
+    --color-paper-800: 107 98 77;
+    --color-paper-900: 74 67 54;
+
+    /* Ink 色系 */
+    --color-ink-50: 244 245 247;
+    --color-ink-100: 229 231 235;
+    --color-ink-200: 209 213 219;
+    --color-ink-300: 156 163 175;
+    --color-ink-400: 107 114 128;
+    --color-ink-500: 75 85 99;
+    --color-ink-600: 55 65 81;
+    --color-ink-700: 31 41 55;
+    --color-ink-800: 17 24 39;
+    --color-ink-900: 3 7 18;
+
+    /* Seal 色系 */
+    --color-seal-50: 254 242 242;
+    --color-seal-100: 254 226 226;
+    --color-seal-200: 254 202 202;
+    --color-seal-300: 252 165 165;
+    --color-seal-400: 232 104 104;
+    --color-seal-500: 196 75 75;
+    --color-seal-600: 168 57 57;
+    --color-seal-700: 140 46 46;
+    --color-seal-800: 110 36 36;
+    --color-seal-900: 74 24 24;
+
+    /* Wood 色系 */
+    --color-wood-50: 253 250 245;
+    --color-wood-100: 245 237 224;
+    --color-wood-200: 231 213 192;
+    --color-wood-300: 212 184 152;
+    --color-wood-400: 188 154 114;
+    --color-wood-500: 163 126 86;
+    --color-wood-600: 139 106 69;
+    --color-wood-700: 111 84 55;
+    --color-wood-800: 92 68 45;
+    --color-wood-900: 66 46 30;
+
+    /* 功能色 */
+    --color-success: 107 142 94;
+    --color-success-light: 232 240 229;
+    --color-success-dark: 74 103 66;
+    --color-warning: 196 163 90;
+    --color-warning-light: 245 240 224;
+    --color-warning-dark: 140 117 57;
+    --color-error: 184 84 80;
+    --color-error-light: 245 224 224;
+    --color-error-dark: 140 58 54;
+
+    /* ============================================
+       动效 Token 层 v3
+       三级结构: 语义(用途) → 时长 → 缓动
+       新增动效一律用这里的语义 token, 不要写裸
+       duration-300 / ease-out / cubic-bezier(...)
+       ============================================ */
+
+    /* --- 一级: 时长阶梯（命名即用途, 不是数字）--- */
+    --motion-instant: 120ms;    /* 状态反馈: 按钮按下 / 复选框 */
+    --motion-fast: 200ms;      /* 微交互: hover / focus 环 / 图标切换 */
+    --motion-base: 320ms;      /* 元素进出: 卡片展开 / 抽屉 */
+    --motion-slow: 520ms;      /* 页面级转场: 页面切换 / 模态入场 */
+    --motion-story: 900ms;     /* 叙事级: 首屏入场 / 章节揭示 */
+
+    /* --- 二级: 缓动曲线 ---
+     * 进场用 decelerate(起步快、落位稳), 离场用
+     * accelerate(起步稳、加速离开) —— 这是界面「跟手」的关键。 */
+    --motion-ease-in: cubic-bezier(0.19, 1, 0.22, 1);      /* out-expo: 主进场 */
+    --motion-ease-out: cubic-bezier(0.4, 0, 1, 1);        /* in-quart: 主离场 */
+    --motion-ease-in-out: cubic-bezier(0.86, 0, 0.07, 1); /* 位置位移 */
+    --motion-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);     /* 同容器内属性过渡 */
+    --motion-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);/* 带回弹的强调 */
+
+    /* --- 三级: 语义组合(最常用, 直接抄) --- */
+    --motion-enter: var(--motion-slow) var(--motion-ease-in) both;
+    --motion-exit: var(--motion-base) var(--motion-ease-out) both;
+    --motion-hover: var(--motion-fast) var(--motion-ease-in);
+    --motion-press: var(--motion-instant) var(--motion-ease-soft);
+
+    /* --- 错峰(stagger)梯度 --- */
+    --motion-stagger: 60ms;
+    --motion-stagger-tight: 32ms;
+
+    /* --- 位移量 --- */
+    --motion-rise: 8px;
+    --motion-rise-lg: 24px;
+
+    /* --- 层级 --- */
+    --motion-z-base: 0;
+    --motion-z-sticky: 20;
+    --motion-z-overlay: 40;
+    --motion-z-modal: 60;
+    --motion-z-toast: 80;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-paper-100 text-ink-700 font-sans antialiased;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    line-height: 1.6;
+  }
+
+  /* 标题排版 */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold text-ink-800 tracking-wide;
+    line-height: 1.3;
+  }
+
+  h1 { @apply text-3xl md:text-4xl; }
+  h2 { @apply text-2xl md:text-3xl; }
+  h3 { @apply text-xl md:text-2xl; }
+  h4 { @apply text-lg md:text-xl; }
+  h5 { @apply text-base md:text-lg; }
+  h6 { @apply text-sm md:text-base; }
+
+  /* 文本选择 */
+  ::selection {
+    background-color: rgba(168, 57, 57, 0.15);
+    color: #1F2937;
+  }
+
+  /* 聚焦环全局：seal-600 @ 0.6 在亮色下 ≈4.6:1（WCAG 2.4.11 要求 ≥3:1），
+   * 不写 outline-none —— 全站 935 个裸 <button> 依赖这条全局焦点环。 */
+  *:focus-visible {
+    outline: 2px solid rgb(var(--color-seal-600) / 0.6);
+    outline-offset: 2px;
+  }
+
+  /* 全局滚动条: 宣纸质感, 引用 CSS 变量以适配主题 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: rgb(var(--color-paper-100));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--color-paper-400));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--color-paper-500));
+  }
+
+  ::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+
+  /* Firefox */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-paper-400)) rgb(var(--color-paper-100));
+  }
+}
+
+/* ============================================
+   语义动效工具类 — 取代裸 duration-300 / ease-out
+   这些类手写在 index.css，不经过 Tailwind 生成，永远不会被 purge。
+   ============================================ */
+
+@layer utilities {
+  @keyframes motion-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-rise));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes motion-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes motion-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  /* 空状态图标：极小幅度呼吸。幅度必须小 —— 幅度一大就从
+   * 「系统是活的」变成「这里出事了」。 */
+  @keyframes motion-breathe {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  /* spinner：匀速旋转。用 linear —— 匀速才能被眼睛追踪，
+   * 加了缓动的 spinner 会显得「卡」。 */
+  @keyframes motion-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 校验失败：短促 shake。全站唯一「主动吸引注意」的动效，
+   * 刻意做得很轻（2px / 320ms），避免变成惩罚感。 */
+  @keyframes motion-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-2px); }
+    40% { transform: translateX(2px); }
+    60% { transform: translateX(-1px); }
+    80% { transform: translateX(1px); }
+  }
+
+  /* 进场: 上浮 + 淡入 */
+  .motion-enter {
+    animation: motion-rise var(--motion-slow) var(--motion-ease-in) both;
+  }
+
+  /* 进场: 仅淡入（用于已在视口内、不需要位移的元素）*/
+  .motion-enter-fade {
+    animation: motion-fade-in var(--motion-slow) var(--motion-ease-in) both;
+  }
+
+  /* 离场 */
+  .motion-exit {
+    animation: motion-fade-out var(--motion-base) var(--motion-ease-out) both;
+  }
+
+  /* 按下反馈：极短时长。跟进入动画同速会让人觉得「粘」。 */
+  .motion-press {
+    transition-duration: var(--motion-instant);
+    transition-timing-function: var(--motion-ease-soft);
+  }
+
+  .motion-breathe {
+    animation: motion-breathe 3.2s var(--motion-ease-in-out) infinite;
+  }
+
+  .motion-spin {
+    animation: motion-spin 900ms linear infinite;
+  }
+
+  .motion-shake {
+    animation: motion-shake 320ms var(--motion-ease-soft);
+  }
+
+  /* 只给装饰性循环动效用（spinner / 呼吸 / 浮动）。
+   * motion-reduce: 关掉它 —— 无限循环的动画对前庭功能障碍用户
+   * 是真实的致晕来源，即使系统没开 reduce 也不该强制播放。 */
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-loop {
+      animation-iteration-count: infinite;
+      animation-timing-function: var(--motion-ease-in-out);
+    }
+  }
+
+  /* 交错入场容器: 直接子项依次错峰 */
+  .motion-stagger-children > * {
+    animation: motion-rise var(--motion-slow) var(--motion-ease-in) both;
+  }
+
+  @supports (animation-delay: calc(1 * 1ms)) {
+    .motion-stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+    .motion-stagger-children > *:nth-child(2) { animation-delay: var(--motion-stagger); }
+    .motion-stagger-children > *:nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+    .motion-stagger-children > *:nth-child(4) { animation-delay: calc(var(--motion-stagger) * 3); }
+    .motion-stagger-children > *:nth-child(5) { animation-delay: calc(var(--motion-stagger) * 4); }
+    .motion-stagger-children > *:nth-child(6) { animation-delay: calc(var(--motion-stagger) * 5); }
+    .motion-stagger-children > *:nth-child(n + 7) { animation-delay: calc(var(--motion-stagger) * 6); }
+  }
+
+  /* hover / focus 的统一过渡 —— 写 transition-motion 而非 transition-all */
+  .transition-motion {
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--motion-ease-in);
+    transition-property: color, background-color, border-color, opacity,
+      box-shadow, transform;
+  }
+}

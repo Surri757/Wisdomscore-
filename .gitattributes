@@ -1,0 +1,2 @@
+# 统一行尾：仓库内存 LF，Windows 检出 CRLF（与源仓库模块文件一致）
+* text=auto eol=crlf
